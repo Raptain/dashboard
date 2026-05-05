@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Dashboard | Аналитика товаров</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
+            background: #0a0f0d;
+            min-height: 100vh;
+            padding: 32px;
+            position: relative;
+        }
+
+        /* Декоративный фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(46, 125, 50, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Заголовок */
+        .header {
+            background: rgba(18, 22, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(46, 125, 50, 0.1) inset;
+            transition: all 0.3s ease;
+        }
+
+        .header:hover {
+            border-color: rgba(46, 125, 50, 0.6);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(46, 125, 50, 0.2) inset;
+        }
+
+        h1 {
+            color: #e8f5e9;
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.3px;
+        }
+
+        h1 span:first-child {
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #9aa0a6;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* Карточки панели управления */
+        .controls {
+            background: rgba(18, 22, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 20px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(46, 125, 50, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: #c8e6c9;
+            font-size: 0.9rem;
+        }
+
+        .rating-filter {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 16px;
+            border-radius: 40px;
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+
+        .rating-filter input {
+            width: 65px;
+            padding: 8px 12px;
+            background: #1a1f1d;
+            border: 1px solid #2e7d32;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #e8f5e9;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .rating-filter input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Кнопки */
+        .btn {
+            padding: 8px 22px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+            background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #c8e6c9;
+            border: 1px solid rgba(46, 125, 50, 0.4);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(46, 125, 50, 0.2);
+            border-color: rgba(46, 125, 50, 0.7);
+            transform: translateY(-1px);
+        }
+
+        /* Статистика */
+        .stats {
+            display: flex;
+            gap: 16px;
+            color: #c8e6c9;
+            font-size: 0.85rem;
+        }
+
+        .stat-badge {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #4caf50;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(46, 125, 50, 0.3);
+        }
+
+        /* Таблица*/
+        .table-container {
+            background: rgba(18, 22, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(46, 125, 50, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: rgba(0, 0, 0, 0.4);
+            color: #e8f5e9;
+            padding: 16px 20px;
+            text-align: left;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(46, 125, 50, 0.3);
+        }
+
+        th:hover {
+            background: rgba(46, 125, 50, 0.15);
+            color: #4caf50;
+        }
+
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        tr {
+            transition: all 0.2s;
+        }
+
+        tr:hover {
+            background: rgba(46, 125, 50, 0.08);
+        }
+
+        /* Бейджи рейтинга  */
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .rating-high {
+            background: rgba(46, 125, 50, 0.2);
+            color: #81c784;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .rating-medium {
+            background: rgba(245, 127, 23, 0.15);
+            color: #ffb74d;
+            border: 1px solid rgba(245, 127, 23, 0.3);
+        }
+
+        .rating-low {
+            background: rgba(198, 40, 40, 0.15);
+            color: #ef9a9a;
+            border: 1px solid rgba(198, 40, 40, 0.3);
+        }
+
+        .sales-number {
+            font-weight: 600;
+            color: #4caf50;
+        }
+
+        /* График с анимацией */
+        .chart-container {
+            margin-top: 28px;
+            background: rgba(18, 22, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 24px 28px;
+            border: 1px solid rgba(46, 125, 50, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .chart-title {
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #e8f5e9;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(46, 125, 50, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            opacity: 0;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .bar-label {
+            width: 130px;
+            font-size: 0.85rem;
+            color: #bdc1c6;
+            font-weight: 500;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 40px;
+            position: relative;
+        }
+
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2e7d32 0%, #4caf50 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 16px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: width 0.8s cubic-bezier(0.4, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .bar-value {
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #9aa0a6;
+        }
+
+        footer {
+            margin-top: 32px;
+            text-align: center;
+            color: #5f6368;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+        }
+
+        /*  скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1f1d;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2e7d32;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4caf50;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-group {
+                justify-content: space-between;
+            }
+            th, td {
+                padding: 10px 12px;
+                font-size: 0.75rem;
+            }
+            .bar-label {
+                width: 85px;
+                font-size: 0.7rem;
+            }
+            .bar-wrapper {
+                height: 32px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span>📊</span>
+                Дашборд
+            </h1>
+            <div class="subtitle">
+                CRM продажи + аналитика отзывов | Корпоративная аналитика
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="filter-group">
+                <div class="rating-filter">
+                    <label>⭐ Рейтинг ≥</label>
+                    <input type="number" id="minRating" value="0" step="0.5" min="0" max="5">
+                    <button class="btn btn-primary" onclick="applyFilters()">Применить</button>
+                </div>
+                <button class="btn btn-secondary" onclick="resetFilters()">Сбросить</button>
+                <button class="btn btn-primary" onclick="refreshData()">🔄 Обновить данные</button>
+            </div>
+            <div class="stats">
+                <span class="stat-badge" id="totalProducts">📦 Товаров: 0</span>
+                <span class="stat-badge" id="lastUpdate">⏱ Обновление: сейчас</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortBy('id')">ID ▾</th>
+                        <th onclick="sortBy('name')">Наименование</th>
+                        <th onclick="sortBy('sales')">📈 Продажи (шт)</th>
+                        <th onclick="sortBy('rating')">⭐ Рейтинг</th>
+                        <th onclick="sortBy('reviews')">💬 Отзывы</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="5" class="loading">Загрузка премиум-дашборда...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">
+                <span>📈</span> Рейтинг продаж по товарам
+            </div>
+            <div class="bar-chart" id="barChart"></div>
+        </div>
+
+        <footer>
+            ⚡ Данные синхронизированы в реальном времени | Источник А (CRM) + Источник Б (Отзывы)
+        </footer>
+    </div>
+
+    <script>
+        let currentData = [];
+        let currentSortBy = 'sales';
+        let currentSortOrder = 'desc';
+        let currentMinRating = 0;
+
+        async function loadDashboard() {
+            showLoading();
+            
+            try {
+                const url = `/api/dashboard?min_rating=${currentMinRating}&sort_by=${currentSortBy}&sort_order=${currentSortOrder}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                currentData = result.data;
+                
+                renderTable(currentData);
+                renderChart(currentData);
+                updateStats(result.total_products);
+                
+                document.getElementById('lastUpdate').innerHTML = `⏱ Обновление: ${new Date().toLocaleTimeString('ru-RU')}`;
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+                document.getElementById('tableBody').innerHTML = '<tr><td colspan="5" class="loading">❌ Ошибка загрузки данных</td></tr>';
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="loading">📭 Нет товаров, соответствующих фильтрам</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = data.map(item => {
+                let ratingClass = 'rating-low';
+                if (item.rating >= 4.0) ratingClass = 'rating-high';
+                else if (item.rating >= 3.0) ratingClass = 'rating-medium';
+                
+                return `
+                    <tr>
+                        <td style="font-weight: 500;">${item.id}</td>
+                        <td><strong style="color: #e8f5e9;">${escapeHtml(item.name)}</strong></td>
+                        <td class="sales-number">${item.sales.toLocaleString()} шт</td>
+                        <td><span class="rating-badge ${ratingClass}">⭐ ${item.rating.toFixed(1)}</span></td>
+                        <td>${item.reviews.toLocaleString()}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderChart(data) {
+            const chartContainer = document.getElementById('barChart');
+            
+            if (data.length === 0) {
+                chartContainer.innerHTML = '<div style="text-align:center;padding:30px;color:#9aa0a6;">Нет данных для визуализации</div>';
+                return;
+            }
+            
+            const maxSales = Math.max(...data.map(item => item.sales), 1);
+            
+            chartContainer.innerHTML = data.map((item, idx) => {
+                const width = (item.sales / maxSales) * 100;
+                const delay = idx * 0.05;
+                return `
+                    <div class="bar-item" style="animation-delay: ${delay}s;">
+                        <div class="bar-label">${escapeHtml(item.name)}</div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="width: ${width}%; transition-delay: ${delay}s;">
+                                <span class="bar-value">${item.sales.toLocaleString()} шт</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function applyFilters() {
+            const ratingInput = document.getElementById('minRating');
+            currentMinRating = parseFloat(ratingInput.value) || 0;
+            loadDashboard();
+        }
+
+        function resetFilters() {
+            document.getElementById('minRating').value = '0';
+            currentMinRating = 0;
+            currentSortBy = 'sales';
+            currentSortOrder = 'desc';
+            loadDashboard();
+        }
+
+        function sortBy(field) {
+            if (currentSortBy === field) {
+                currentSortOrder = currentSortOrder === 'desc' ? 'asc' : 'desc';
+            } else {
+                currentSortBy = field;
+                currentSortOrder = 'desc';
+            }
+            loadDashboard();
+        }
+
+        async function refreshData() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '🔄 Обновление...';
+            btn.disabled = true;
+            try {
+                await fetch('/api/refresh', { method: 'POST' });
+                await loadDashboard();
+            } catch(e) {}
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }
+
+        function updateStats(total) {
+            document.getElementById('totalProducts').innerHTML = `📦 Товаров: ${total}`;
+        }
+
+        function showLoading() {
+            document.getElementById('tableBody').innerHTML = '<tr><td colspan="5" class="loading">⏳ Загрузка премиум-данных...</td></tr>';
+            document.getElementById('barChart').innerHTML = '<div style="text-align:center;padding:40px;color:#9aa0a6;">⏳ Загрузка графиков...</div>';
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        let autoRefreshInterval;
+        
+        function startAutoRefresh() {
+            if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+            autoRefreshInterval = setInterval(() => {
+                loadDashboard();
+            }, 30000);
+        }
+
+        loadDashboard();
+        startAutoRefresh();
+    </script>
+</body>
+</html>
