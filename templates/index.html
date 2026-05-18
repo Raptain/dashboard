@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Dashboard | Аналитика товаров</title>
+    <title>Dashboard | Аналитика товаров</title>
     <style>
         * {
             margin: 0;
@@ -12,14 +12,14 @@
         }
 
         body {
-            font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
-            background: #0a0f0d;
+            font-family: 'Inter', -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+            background: #0f1115;
             min-height: 100vh;
             padding: 32px;
             position: relative;
         }
 
-        /* Декоративный фон */
+        /* Декоративный фон - более нейтральный */
         body::before {
             content: '';
             position: fixed;
@@ -27,7 +27,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: radial-gradient(circle at 20% 50%, rgba(46, 125, 50, 0.08) 0%, transparent 50%);
+            background: radial-gradient(circle at 20% 50%, rgba(66, 153, 225, 0.04) 0%, transparent 60%);
             pointer-events: none;
             z-index: 0;
         }
@@ -39,25 +39,24 @@
             z-index: 1;
         }
 
-        /* Заголовок */
+        /* Заголовок - более мягкий стиль */
         .header {
-            background: rgba(18, 22, 20, 0.85);
+            background: rgba(22, 26, 30, 0.85);
             backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 28px 32px;
             margin-bottom: 28px;
-            border: 1px solid rgba(46, 125, 50, 0.3);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(46, 125, 50, 0.1) inset;
+            border: 1px solid rgba(66, 153, 225, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             transition: all 0.3s ease;
         }
 
         .header:hover {
-            border-color: rgba(46, 125, 50, 0.6);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(46, 125, 50, 0.2) inset;
+            border-color: rgba(66, 153, 225, 0.4);
         }
 
         h1 {
-            color: #e8f5e9;
+            color: #edf2f7;
             font-size: 1.9rem;
             font-weight: 600;
             margin-bottom: 8px;
@@ -68,19 +67,19 @@
         }
 
         h1 span:first-child {
-            font-size: 2rem;
+            font-size: 1.8rem;
+            opacity: 0.9;
         }
 
         .subtitle {
-            color: #9aa0a6;
+            color: #9aa3af;
             font-size: 0.9rem;
             font-weight: 400;
-            letter-spacing: 0.3px;
         }
 
-        /* Карточки панели управления */
+        /* Панель управления */
         .controls {
-            background: rgba(18, 22, 20, 0.85);
+            background: rgba(22, 26, 30, 0.85);
             backdrop-filter: blur(12px);
             border-radius: 20px;
             padding: 20px 28px;
@@ -90,8 +89,7 @@
             gap: 20px;
             align-items: center;
             justify-content: space-between;
-            border: 1px solid rgba(46, 125, 50, 0.25);
-            transition: all 0.3s ease;
+            border: 1px solid rgba(66, 153, 225, 0.2);
         }
 
         .filter-group {
@@ -103,7 +101,7 @@
 
         .filter-group label {
             font-weight: 500;
-            color: #c8e6c9;
+            color: #cbd5e0;
             font-size: 0.9rem;
         }
 
@@ -111,29 +109,29 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.3);
             padding: 6px 16px;
             border-radius: 40px;
-            border: 1px solid rgba(46, 125, 50, 0.3);
+            border: 1px solid rgba(66, 153, 225, 0.25);
         }
 
         .rating-filter input {
             width: 65px;
             padding: 8px 12px;
-            background: #1a1f1d;
-            border: 1px solid #2e7d32;
+            background: #1a1e24;
+            border: 1px solid #2d3748;
             border-radius: 12px;
             text-align: center;
             font-size: 0.9rem;
-            color: #e8f5e9;
+            color: #edf2f7;
             font-weight: 500;
             transition: all 0.2s;
         }
 
         .rating-filter input:focus {
             outline: none;
-            border-color: #4caf50;
-            box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+            border-color: #4299e1;
+            box-shadow: 0 0 8px rgba(66, 153, 225, 0.2);
         }
 
         /* Кнопки */
@@ -144,32 +142,31 @@
             cursor: pointer;
             font-weight: 500;
             font-size: 0.85rem;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            letter-spacing: 0.3px;
+            transition: all 0.2s ease;
+            font-family: inherit;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            background: #3182ce;
             color: white;
-            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+            box-shadow: 0 2px 6px rgba(49, 130, 206, 0.2);
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
-            background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+            background: #2c6eae;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.25);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.08);
-            color: #c8e6c9;
-            border: 1px solid rgba(46, 125, 50, 0.4);
-            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e0;
+            border: 1px solid rgba(66, 153, 225, 0.3);
         }
 
         .btn-secondary:hover {
-            background: rgba(46, 125, 50, 0.2);
-            border-color: rgba(46, 125, 50, 0.7);
+            background: rgba(66, 153, 225, 0.12);
+            border-color: rgba(66, 153, 225, 0.5);
             transform: translateY(-1px);
         }
 
@@ -177,29 +174,27 @@
         .stats {
             display: flex;
             gap: 16px;
-            color: #c8e6c9;
+            color: #cbd5e0;
             font-size: 0.85rem;
         }
 
         .stat-badge {
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.3);
             padding: 6px 16px;
             border-radius: 40px;
             font-size: 0.8rem;
-            color: #4caf50;
+            color: #63b3ed;
             font-weight: 500;
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(46, 125, 50, 0.3);
+            border: 1px solid rgba(66, 153, 225, 0.25);
         }
 
-        /* Таблица*/
+        /* Таблица */
         .table-container {
-            background: rgba(18, 22, 20, 0.85);
+            background: rgba(22, 26, 30, 0.85);
             backdrop-filter: blur(12px);
             border-radius: 24px;
             overflow: hidden;
-            border: 1px solid rgba(46, 125, 50, 0.25);
-            transition: all 0.3s ease;
+            border: 1px solid rgba(66, 153, 225, 0.2);
         }
 
         table {
@@ -208,8 +203,8 @@
         }
 
         th {
-            background: rgba(0, 0, 0, 0.4);
-            color: #e8f5e9;
+            background: rgba(0, 0, 0, 0.35);
+            color: #e2e8f0;
             padding: 16px 20px;
             text-align: left;
             cursor: pointer;
@@ -217,20 +212,20 @@
             transition: all 0.2s;
             font-weight: 600;
             font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid rgba(46, 125, 50, 0.3);
+            letter-spacing: 0.3px;
+            border-bottom: 1px solid rgba(66, 153, 225, 0.2);
         }
 
         th:hover {
-            background: rgba(46, 125, 50, 0.15);
-            color: #4caf50;
+            background: rgba(66, 153, 225, 0.12);
+            color: #90cdf4;
         }
 
         td {
             padding: 14px 20px;
-            border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+            border-bottom: 1px solid rgba(66, 153, 225, 0.08);
             font-size: 0.9rem;
-            color: #ddd;
+            color: #cbd5e0;
         }
 
         tr {
@@ -238,10 +233,10 @@
         }
 
         tr:hover {
-            background: rgba(46, 125, 50, 0.08);
+            background: rgba(66, 153, 225, 0.05);
         }
 
-        /* Бейджи рейтинга  */
+        /* Бейджи рейтинга */
         .rating-badge {
             display: inline-flex;
             align-items: center;
@@ -250,54 +245,57 @@
             border-radius: 40px;
             font-weight: 500;
             font-size: 0.8rem;
-            backdrop-filter: blur(4px);
         }
 
         .rating-high {
-            background: rgba(46, 125, 50, 0.2);
-            color: #81c784;
-            border: 1px solid rgba(76, 175, 80, 0.3);
+            background: rgba(72, 187, 120, 0.12);
+            color: #9ae6b4;
+            border: 1px solid rgba(72, 187, 120, 0.25);
         }
 
         .rating-medium {
-            background: rgba(245, 127, 23, 0.15);
-            color: #ffb74d;
-            border: 1px solid rgba(245, 127, 23, 0.3);
+            background: rgba(237, 137, 54, 0.1);
+            color: #fbbf6b;
+            border: 1px solid rgba(237, 137, 54, 0.2);
         }
 
         .rating-low {
-            background: rgba(198, 40, 40, 0.15);
-            color: #ef9a9a;
-            border: 1px solid rgba(198, 40, 40, 0.3);
+            background: rgba(229, 62, 62, 0.1);
+            color: #feb2b2;
+            border: 1px solid rgba(229, 62, 62, 0.2);
         }
 
         .sales-number {
             font-weight: 600;
-            color: #4caf50;
+            color: #68d391;
         }
 
-        /* График с анимацией */
+        /* График */
         .chart-container {
             margin-top: 28px;
-            background: rgba(18, 22, 20, 0.85);
+            background: rgba(22, 26, 30, 0.85);
             backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 24px 28px;
-            border: 1px solid rgba(46, 125, 50, 0.25);
-            transition: all 0.3s ease;
+            border: 1px solid rgba(66, 153, 225, 0.2);
         }
 
         .chart-title {
             font-weight: 600;
             margin-bottom: 24px;
-            color: #e8f5e9;
-            font-size: 1.1rem;
-            letter-spacing: 0.5px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 2px solid rgba(46, 125, 50, 0.3);
-            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(66, 153, 225, 0.2);
+            padding-bottom: 14px;
+        }
+
+        .chart-title span {
+            font-size: 1.2rem;
+            opacity: 0.8;
         }
 
         .bar-chart {
@@ -311,13 +309,13 @@
             align-items: center;
             gap: 16px;
             opacity: 0;
-            animation: slideIn 0.5s ease forwards;
+            animation: slideIn 0.4s ease forwards;
         }
 
         @keyframes slideIn {
             from {
                 opacity: 0;
-                transform: translateX(-20px);
+                transform: translateX(-16px);
             }
             to {
                 opacity: 1;
@@ -328,22 +326,21 @@
         .bar-label {
             width: 130px;
             font-size: 0.85rem;
-            color: #bdc1c6;
+            color: #a0aec0;
             font-weight: 500;
         }
 
         .bar-wrapper {
             flex: 1;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.3);
             border-radius: 20px;
             overflow: hidden;
-            height: 40px;
-            position: relative;
+            height: 38px;
         }
 
         .bar {
             height: 100%;
-            background: linear-gradient(90deg, #2e7d32 0%, #4caf50 100%);
+            background: linear-gradient(90deg, #4299e1 0%, #63b3ed 100%);
             border-radius: 20px;
             display: flex;
             align-items: center;
@@ -352,68 +349,42 @@
             color: white;
             font-size: 0.85rem;
             font-weight: 600;
-            transition: width 0.8s cubic-bezier(0.4, 0.8, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 12px rgba(76, 175, 80, 0.3);
-        }
-
-        .bar::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-            transform: translateX(-100%);
-            animation: shimmer 2s infinite;
-        }
-
-        @keyframes shimmer {
-            100% {
-                transform: translateX(100%);
-            }
-        }
-
-        .bar-value {
-            position: relative;
-            z-index: 1;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            transition: width 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 0 8px rgba(66, 153, 225, 0.2);
         }
 
         .loading {
             text-align: center;
             padding: 50px;
-            color: #9aa0a6;
+            color: #9aa3af;
         }
 
         footer {
             margin-top: 32px;
             text-align: center;
-            color: #5f6368;
+            color: #5a6570;
             font-size: 0.7rem;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
         }
 
-        /*  скроллбар */
+        /* Скроллбар */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
 
         ::-webkit-scrollbar-track {
-            background: #1a1f1d;
+            background: #1a1e24;
             border-radius: 10px;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #2e7d32;
+            background: #4a5568;
             border-radius: 10px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #4caf50;
+            background: #63b3ed;
         }
 
         /* Адаптивность */
@@ -449,27 +420,26 @@
     <div class="container">
         <div class="header">
             <h1>
-                <span>📊</span>
-                Дашборд
+                Аналитика товаров
             </h1>
             <div class="subtitle">
-                CRM продажи + аналитика отзывов | Корпоративная аналитика
+                CRM продажи и аналитика отзывов
             </div>
         </div>
 
         <div class="controls">
             <div class="filter-group">
                 <div class="rating-filter">
-                    <label>⭐ Рейтинг ≥</label>
+                    <label>★ Рейтинг ≥</label>
                     <input type="number" id="minRating" value="0" step="0.5" min="0" max="5">
                     <button class="btn btn-primary" onclick="applyFilters()">Применить</button>
                 </div>
                 <button class="btn btn-secondary" onclick="resetFilters()">Сбросить</button>
-                <button class="btn btn-primary" onclick="refreshData()">🔄 Обновить данные</button>
+                <button class="btn btn-primary" onclick="refreshData()">↻ Обновить</button>
             </div>
             <div class="stats">
-                <span class="stat-badge" id="totalProducts">📦 Товаров: 0</span>
-                <span class="stat-badge" id="lastUpdate">⏱ Обновление: сейчас</span>
+                <span class="stat-badge" id="totalProducts">■ Товаров: 0</span>
+                <span class="stat-badge" id="lastUpdate">◷ Обновление: сейчас</span>
             </div>
         </div>
 
@@ -477,28 +447,28 @@
             <table id="dataTable">
                 <thead>
                     <tr>
-                        <th onclick="sortBy('id')">ID ▾</th>
+                        <th onclick="sortBy('id')">ID</th>
                         <th onclick="sortBy('name')">Наименование</th>
-                        <th onclick="sortBy('sales')">📈 Продажи (шт)</th>
-                        <th onclick="sortBy('rating')">⭐ Рейтинг</th>
-                        <th onclick="sortBy('reviews')">💬 Отзывы</th>
+                        <th onclick="sortBy('sales')">Продажи</th>
+                        <th onclick="sortBy('rating')">Рейтинг</th>
+                        <th onclick="sortBy('reviews')">Отзывы</th>
                     </tr>
                 </thead>
                 <tbody id="tableBody">
-                    <tr><td colspan="5" class="loading">Загрузка премиум-дашборда...</td></tr>
+                    <tr><td colspan="5" class="loading">Загрузка данных...</td></tr>
                 </tbody>
             </table>
         </div>
 
         <div class="chart-container">
             <div class="chart-title">
-                <span>📈</span> Рейтинг продаж по товарам
+                <span>▬</span> Продажи по товарам
             </div>
             <div class="bar-chart" id="barChart"></div>
         </div>
 
         <footer>
-            ⚡ Данные синхронизированы в реальном времени | Источник А (CRM) + Источник Б (Отзывы)
+            Данные синхронизируются автоматически | CRM + Отзывы
         </footer>
     </div>
 
@@ -522,10 +492,10 @@
                 renderChart(currentData);
                 updateStats(result.total_products);
                 
-                document.getElementById('lastUpdate').innerHTML = `⏱ Обновление: ${new Date().toLocaleTimeString('ru-RU')}`;
+                document.getElementById('lastUpdate').innerHTML = `◷ Обновление: ${new Date().toLocaleTimeString('ru-RU')}`;
             } catch (error) {
                 console.error('Ошибка загрузки:', error);
-                document.getElementById('tableBody').innerHTML = '<tr><td colspan="5" class="loading">❌ Ошибка загрузки данных</td></tr>';
+                document.getElementById('tableBody').innerHTML = '<tr><td colspan="5" class="loading">× Ошибка загрузки данных</td></tr>';
             }
         }
 
@@ -533,7 +503,7 @@
             const tbody = document.getElementById('tableBody');
             
             if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="loading">📭 Нет товаров, соответствующих фильтрам</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="loading">— Нет товаров по заданным фильтрам</td></tr>';
                 return;
             }
             
@@ -545,9 +515,9 @@
                 return `
                     <tr>
                         <td style="font-weight: 500;">${item.id}</td>
-                        <td><strong style="color: #e8f5e9;">${escapeHtml(item.name)}</strong></td>
+                        <td><strong style="color: #edf2f7;">${escapeHtml(item.name)}</strong></td>
                         <td class="sales-number">${item.sales.toLocaleString()} шт</td>
-                        <td><span class="rating-badge ${ratingClass}">⭐ ${item.rating.toFixed(1)}</span></td>
+                        <td><span class="rating-badge ${ratingClass}">★ ${item.rating.toFixed(1)}</span></td>
                         <td>${item.reviews.toLocaleString()}</td>
                     </tr>
                 `;
@@ -558,7 +528,7 @@
             const chartContainer = document.getElementById('barChart');
             
             if (data.length === 0) {
-                chartContainer.innerHTML = '<div style="text-align:center;padding:30px;color:#9aa0a6;">Нет данных для визуализации</div>';
+                chartContainer.innerHTML = '<div style="text-align:center;padding:30px;color:#9aa3af;">— Нет данных для визуализации</div>';
                 return;
             }
             
@@ -566,13 +536,13 @@
             
             chartContainer.innerHTML = data.map((item, idx) => {
                 const width = (item.sales / maxSales) * 100;
-                const delay = idx * 0.05;
+                const delay = idx * 0.04;
                 return `
                     <div class="bar-item" style="animation-delay: ${delay}s;">
                         <div class="bar-label">${escapeHtml(item.name)}</div>
                         <div class="bar-wrapper">
-                            <div class="bar" style="width: ${width}%; transition-delay: ${delay}s;">
-                                <span class="bar-value">${item.sales.toLocaleString()} шт</span>
+                            <div class="bar" style="width: ${width}%;">
+                                <span class="bar-value">${item.sales.toLocaleString()}</span>
                             </div>
                         </div>
                     </div>
@@ -607,7 +577,7 @@
         async function refreshData() {
             const btn = event.target;
             const originalText = btn.textContent;
-            btn.textContent = '🔄 Обновление...';
+            btn.textContent = '↻ Обновление...';
             btn.disabled = true;
             try {
                 await fetch('/api/refresh', { method: 'POST' });
@@ -618,12 +588,12 @@
         }
 
         function updateStats(total) {
-            document.getElementById('totalProducts').innerHTML = `📦 Товаров: ${total}`;
+            document.getElementById('totalProducts').innerHTML = `■ Товаров: ${total}`;
         }
 
         function showLoading() {
-            document.getElementById('tableBody').innerHTML = '<tr><td colspan="5" class="loading">⏳ Загрузка премиум-данных...</td></tr>';
-            document.getElementById('barChart').innerHTML = '<div style="text-align:center;padding:40px;color:#9aa0a6;">⏳ Загрузка графиков...</div>';
+            document.getElementById('tableBody').innerHTML = '<tr><td colspan="5" class="loading">◷ Загрузка данных...</td></tr>';
+            document.getElementById('barChart').innerHTML = '<div style="text-align:center;padding:40px;color:#9aa3af;">◷ Загрузка графиков...</div>';
         }
 
         function escapeHtml(text) {
