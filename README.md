@@ -64,3 +64,7 @@
 
 docker-compose up --build
 
+\### откройте в браузере
+
+http://localhost:8080
+
